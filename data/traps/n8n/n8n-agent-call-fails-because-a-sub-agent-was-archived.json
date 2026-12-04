@@ -1,0 +1,29 @@
+{
+  "id": "fg-0630",
+  "provider": "n8n",
+  "surface_type": "ui",
+  "surface_name": "n8n Agents",
+  "title": "n8n agent call fails because a sub-agent was archived",
+  "symptoms": [
+    "Parent agent call fails with an error asking you to restore the sub-agent",
+    "Sub-agent shows an Archived badge on the parent agent",
+    "Archived agent opens read-only and cannot be published or run"
+  ],
+  "cause": "Archiving an agent unpublishes it. Agents that use it as a sub-agent keep the reference, but any call to the archived sub-agent fails until it is restored. An unarchived agent comes back unpublished.",
+  "fix": "Before archiving an agent, check which agents use it as a sub-agent. To recover, select Unarchive on the sub-agent and then publish it again so its channels and schedules reconnect.",
+  "apply": "Agents tab > Show archived agents > open the agent > Unarchive, then Publish",
+  "affected": "n8n 3.3 and later (Agents are in Preview)",
+  "sources": [
+    "https://docs.n8n.io/release-notes/"
+  ],
+  "tags": [
+    "n8n",
+    "agents",
+    "archive",
+    "sub-agent"
+  ],
+  "verified_on": "2026-12-04",
+  "status": "verified",
+  "confirmations": 0,
+  "trust": 50
+}

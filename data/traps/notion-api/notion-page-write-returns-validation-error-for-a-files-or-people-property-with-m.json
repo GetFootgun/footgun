@@ -1,0 +1,30 @@
+{
+  "id": "fg-0627",
+  "provider": "notion-api",
+  "surface_type": "api",
+  "surface_name": "Notion API page writes",
+  "title": "Notion page write returns validation_error for a files or people property with more than one entry on Notion-Version 2026-12-01",
+  "symptoms": [
+    "Create page or update page returns 400 validation_error when a files property has several files",
+    "Same for a people property whose configuration is limited to one person",
+    "The same payload saved fine on earlier versions"
+  ],
+  "cause": "On Notion-Version 2026-12-01, files and people properties limited to one entry reject a page write that sends more than one entry. Earlier versions did not fail.",
+  "fix": "Send at most one entry for properties limited to one value, or change the property's limit in Notion if you need several. Test on 2026-03-11 first.",
+  "apply": "{\"properties\":{\"Owner\":{\"people\":[{\"id\":\"<user_id>\"}]}}}",
+  "affected": "Notion-Version 2026-12-01 and later",
+  "sources": [
+    "https://developers.notion.com/page/changelog"
+  ],
+  "tags": [
+    "notion",
+    "validation_error",
+    "people",
+    "files",
+    "breaking-change"
+  ],
+  "verified_on": "2026-12-04",
+  "status": "verified",
+  "confirmations": 0,
+  "trust": 50
+}

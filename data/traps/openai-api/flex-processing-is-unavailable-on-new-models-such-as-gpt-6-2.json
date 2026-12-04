@@ -1,0 +1,29 @@
+{
+  "id": "fg-0629",
+  "provider": "openai-api",
+  "surface_type": "api",
+  "surface_name": "Responses API Flex processing",
+  "title": "Flex processing is unavailable on new models such as GPT-6.2",
+  "symptoms": [
+    "service_tier flex request rejected or not honored on gpt-6.2-astra or gpt-6.2-sol",
+    "Cost savings from Flex disappear after upgrading models"
+  ],
+  "cause": "The 2026-11-17 changelog says new models will not support Flex processing, and Flex stays only on supported models while the beta winds down. A background completion window beta replaces it.",
+  "fix": "Use the two-hour or eight-hour background completion window on supported models instead of Flex, and keep Flex only on models that still support it.",
+  "apply": "https://developers.openai.com/api/docs/guides/background#use-discounted-completion-windows",
+  "affected": "New models from 2026-11-17, including gpt-6.2-astra and gpt-6.2-sol",
+  "sources": [
+    "https://platform.openai.com/docs/changelog"
+  ],
+  "tags": [
+    "flex-processing",
+    "service-tier",
+    "background",
+    "gpt-6.2",
+    "pricing"
+  ],
+  "verified_on": "2026-12-04",
+  "status": "verified",
+  "confirmations": 0,
+  "trust": 50
+}

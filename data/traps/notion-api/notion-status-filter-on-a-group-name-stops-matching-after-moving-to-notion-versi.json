@@ -1,0 +1,30 @@
+{
+  "id": "fg-0626",
+  "provider": "notion-api",
+  "surface_type": "api",
+  "surface_name": "Notion API status filter",
+  "title": "Notion status filter on a group name stops matching after moving to Notion-Version 2026-12-01",
+  "symptoms": [
+    "A status filter using equals with a group name such as Complete returns zero results",
+    "does_not_equal with a group name returns every row",
+    "Saved view filters on groups behave differently than before"
+  ],
+  "cause": "On Notion-Version 2026-12-01 (and with the beta header Notion-Beta: status-group-filters-2026-10-06), equals and does_not_equal match only option names. Group matching moved to the new operators group_equals and group_does_not_equal.",
+  "fix": "Rewrite filters that targeted groups to use group_equals or group_does_not_equal. Keep equals for option names.",
+  "apply": "{\"filter\":{\"property\":\"Status\",\"status\":{\"group_equals\":\"Complete\"}}}",
+  "affected": "Notion-Version 2026-12-01 and later, or any request sending Notion-Beta: status-group-filters-2026-10-06",
+  "sources": [
+    "https://developers.notion.com/page/changelog"
+  ],
+  "tags": [
+    "notion",
+    "status",
+    "filter",
+    "breaking-change",
+    "versioning"
+  ],
+  "verified_on": "2026-12-04",
+  "status": "verified",
+  "confirmations": 0,
+  "trust": 50
+}

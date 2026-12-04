@@ -1,0 +1,30 @@
+{
+  "id": "fg-0632",
+  "provider": "slack",
+  "surface_type": "api",
+  "surface_name": "assistant_view and assistant.threads methods",
+  "title": "Agent app on assistant_view faces deprecation in February 2027 and assistant.threads.setStatus or setTitle calls are going away",
+  "symptoms": [
+    "App still uses the assistant_view feature and assistant.threads.setStatus or assistant.threads.setTitle",
+    "No Tasks tab or native stop button for the agent",
+    "Calls rely on a temporary compatibility bridge"
+  ],
+  "cause": "The Assistant messaging experience (assistant_view) is deprecated in February 2027. The assistant.threads.setStatus and setTitle methods are replaced by agents.sessions.setStatus and agents.sessions.rename. Existing calls only keep working through a compatibility bridge, and the newer features such as the Tasks tab need agent_view.",
+  "fix": "Migrate the app to agent_view following the migration guide, switch status and title calls to the agents.sessions methods, and handle the agent_session_stopped event that is sent when a user presses stop.",
+  "apply": "Replace assistant.threads.setStatus with agents.sessions.setStatus and assistant.threads.setTitle with agents.sessions.rename; enable agent_view and the assistant:write bot scope in the app manifest",
+  "affected": "Apps using assistant_view; deprecation in February 2027",
+  "sources": [
+    "https://api.slack.com/changelog"
+  ],
+  "tags": [
+    "agents",
+    "deprecation",
+    "assistant-view",
+    "agent-view",
+    "migration"
+  ],
+  "verified_on": "2026-12-04",
+  "status": "verified",
+  "confirmations": 0,
+  "trust": 50
+}

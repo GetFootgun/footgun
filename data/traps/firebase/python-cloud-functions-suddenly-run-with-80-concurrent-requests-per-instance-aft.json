@@ -1,0 +1,31 @@
+{
+  "id": "fg-0631",
+  "provider": "firebase",
+  "surface_type": "sdk",
+  "surface_name": "firebase-functions Python SDK 0.7.0",
+  "title": "Python Cloud Functions suddenly run with 80 concurrent requests per instance after upgrading firebase-functions to 0.7.0",
+  "symptoms": [
+    "Race conditions or shared-state bugs in Python functions after upgrade",
+    "Changed cost and instance count with no code change",
+    "TypeError comparing AuthBlockingEvent.timestamp with a naive datetime",
+    "Handler tests fail constructing AuthBlockingEvent without auth_type and resource"
+  ],
+  "cause": "In firebase-functions 0.7.0, set_global_options() no longer sets cpu to gcf_gen1 by default, so functions get the 2nd gen default of 1 vCPU and up to 80 concurrent requests per instance. Auth blocking timestamps are now timezone-aware UTC datetimes, creation_time can be None, AuthBlockingEvent requires auth_type and resource, and pubsub Message.data can be None.",
+  "fix": "Make code safe for concurrency or restore the old behavior with cpu gcf_gen1. Compare timestamps with timezone-aware datetimes, add None checks, and pass the new required fields in tests.",
+  "apply": "from firebase_functions import options\noptions.set_global_options(cpu=\"gcf_gen1\")",
+  "affected": "firebase-functions Python SDK 0.7.0 and later, released 2026-12-03",
+  "sources": [
+    "https://firebase.google.com/support/releases"
+  ],
+  "tags": [
+    "cloud-functions",
+    "python",
+    "concurrency",
+    "breaking-change",
+    "auth-blocking"
+  ],
+  "verified_on": "2026-12-04",
+  "status": "verified",
+  "confirmations": 0,
+  "trust": 50
+}

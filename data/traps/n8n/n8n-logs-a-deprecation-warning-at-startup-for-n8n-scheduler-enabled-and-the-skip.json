@@ -1,0 +1,31 @@
+{
+  "id": "fg-0628",
+  "provider": "n8n",
+  "surface_type": "infra",
+  "surface_name": "n8n Schedule Trigger durable scheduler",
+  "title": "n8n logs a deprecation warning at startup for N8N_SCHEDULER_ENABLED and the Skip Durable Scheduler setting stops working after 2.45",
+  "symptoms": [
+    "Startup log warning that N8N_SCHEDULER_ENABLED is deprecated",
+    "Startup log warning that N8N_SCHEDULER_TRIGGER_NODE_MODE is deprecated",
+    "The Skip Durable Scheduler node setting no longer has any effect",
+    "N8N_ENV_FEAT_SKIP_DURABLE_SCHEDULER is ignored"
+  ],
+  "cause": "From n8n 2.45 the durable scheduler is the default for every Schedule Trigger. The Skip Durable Scheduler node setting and the N8N_ENV_FEAT_SKIP_DURABLE_SCHEDULER flag were removed. N8N_SCHEDULER_ENABLED=false and N8N_SCHEDULER_TRIGGER_NODE_MODE=legacy still work as a stopgap but are deprecated and will be removed along with the in-memory scheduler.",
+  "fix": "Stop relying on the removed skip flag and per-node setting. If you need the old behavior short term, set N8N_SCHEDULER_TRIGGER_NODE_MODE=legacy for clock-aligned timing, or N8N_SCHEDULER_ENABLED=false to return to the in-memory scheduler. Plan to adapt your workflows to the durable scheduler, because both variables will be removed in a future version.",
+  "apply": "N8N_SCHEDULER_TRIGGER_NODE_MODE=legacy",
+  "affected": "Self-hosted n8n 2.45 and later (released 2026-10-20)",
+  "sources": [
+    "https://docs.n8n.io/release-notes/"
+  ],
+  "tags": [
+    "n8n",
+    "scheduler",
+    "schedule-trigger",
+    "env-vars",
+    "deprecation"
+  ],
+  "verified_on": "2026-12-04",
+  "status": "verified",
+  "confirmations": 0,
+  "trust": 50
+}
