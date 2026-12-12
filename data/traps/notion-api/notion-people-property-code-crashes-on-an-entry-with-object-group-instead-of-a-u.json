@@ -1,0 +1,28 @@
+{
+  "id": "fg-0646",
+  "provider": "notion-api",
+  "surface_type": "api",
+  "surface_name": "Notion API",
+  "title": "Notion people property code crashes on an entry with object group instead of a user",
+  "symptoms": [
+    "Reading people[].email or person fields returns undefined or throws on some entries",
+    "People property items contain {\"object\":\"group\",\"id\":...,\"name\":...}"
+  ],
+  "cause": "Permission groups can be assigned to people properties. Retrieve a page property item returns group objects in people results, so code that assumes every entry is a user breaks.",
+  "fix": "Check object === \"group\" before reading user-only fields. In the JS SDK use @notionhq/client v5.35.0 and call isFullUser, which now returns false for groups.",
+  "apply": "if (item.people.object === \"group\") { /* handle group */ } else if (isFullUser(item.people)) { /* user fields */ }",
+  "affected": "Page property items with groups in people properties; @notionhq/client before v5.35.0 types omit groups",
+  "sources": [
+    "https://developers.notion.com/page/changelog"
+  ],
+  "tags": [
+    "notion",
+    "people",
+    "groups",
+    "sdk"
+  ],
+  "verified_on": "2026-12-11",
+  "status": "verified",
+  "confirmations": 0,
+  "trust": 50
+}

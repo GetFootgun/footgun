@@ -1,0 +1,28 @@
+{
+  "id": "fg-0645",
+  "provider": "notion-api",
+  "surface_type": "tool",
+  "surface_name": "Notion MCP",
+  "title": "Notion MCP notion-query-multiple-data-sources no longer appears in the tool list",
+  "symptoms": [
+    "notion-query-multiple-data-sources is missing from tools/list",
+    "Calls to the old tool name run as SQL mode and the result names notion-query-data-sources"
+  ],
+  "cause": "Since December 4, 2026 the tool is deprecated and unlisted. It still works for now by being routed to SQL mode in notion-query-data-sources, so clients with a hardcoded name or schema may break when the alias is removed.",
+  "fix": "Call notion-query-data-sources with data.mode set to sql and pass the same data source URLs, query and params.",
+  "apply": "{\"data\": {\"mode\": \"sql\", \"data_source_urls\": [\"<url>\"], \"query\": \"SELECT ...\", \"params\": []}}",
+  "affected": "Notion MCP from 2026-12-04",
+  "sources": [
+    "https://developers.notion.com/page/changelog"
+  ],
+  "tags": [
+    "notion",
+    "mcp",
+    "deprecation",
+    "query"
+  ],
+  "verified_on": "2026-12-11",
+  "status": "verified",
+  "confirmations": 0,
+  "trust": 50
+}

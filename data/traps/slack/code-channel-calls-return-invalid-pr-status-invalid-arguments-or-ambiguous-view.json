@@ -1,0 +1,31 @@
+{
+  "id": "fg-0644",
+  "provider": "slack",
+  "surface_type": "api",
+  "surface_name": "agents.conversations.setProperties / setView / removeView (code channels)",
+  "title": "Code channel calls return invalid_pr_status, invalid_arguments or ambiguous_view_key after November 2026 update",
+  "symptoms": [
+    "invalid_pr_status from agents.conversations.setProperties and nothing in the call is saved",
+    "invalid_arguments when the code_channel object includes pr_url, pr_number, pr_title, ci_url or ci_state",
+    "ambiguous_view_key from agents.conversations.removeView and no view is removed",
+    "Code tab stops updating after a diff setView call that includes view_key"
+  ],
+  "cause": "The November 30, 2026 change tightened code channel behavior. code_channel.pr_status now accepts only open, draft, merged, closed, blocked or an empty string, case sensitive, and an empty string now clears the status instead of meaning draft. The PR fields on code_channel were removed in favor of PR tabs. setView used to ignore view_key and name for type diff, but now a view_key creates a separate keyed diff tab. removeView refuses to act when several views share the key.",
+  "fix": "Send draft instead of an empty string for draft pull requests and use lowercase status values. Drop the removed PR fields and add a PR tab with agents.conversations.setView using type pull_request, view_key and pr_url. Remove view_key from diff calls that should keep updating the Code tab. Pass view_id to removeView, or use distinct keys across view types.",
+  "apply": "POST /api/agents.conversations.setView {\"channel_id\":\"C9876543210\",\"type\":\"pull_request\",\"view_key\":\"borant/billing#42\",\"pr_url\":\"https://github.com/borant/billing/pull/42\"}",
+  "affected": "Slack Code channel apps, changes effective 2026-11-30",
+  "sources": [
+    "https://docs.slack.dev/changelog"
+  ],
+  "tags": [
+    "slack",
+    "slack-code",
+    "agents",
+    "breaking-change",
+    "code-channel"
+  ],
+  "verified_on": "2026-12-11",
+  "status": "verified",
+  "confirmations": 0,
+  "trust": 50
+}

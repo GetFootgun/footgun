@@ -1,0 +1,27 @@
+{
+  "id": "fg-0647",
+  "provider": "notion-api",
+  "surface_type": "api",
+  "surface_name": "Notion API",
+  "title": "Notion page.created webhook now fires within seconds before later edits are merged",
+  "symptoms": [
+    "page.created payload arrives with an empty or template-less page",
+    "Code that waited for a full page after page.created reads incomplete content"
+  ],
+  "cause": "Since November 11, 2026 page.created events are delivered right away instead of after about a minute of aggregation. The first page.properties_updated event is also immediate, with later edits in the next minute combined.",
+  "fix": "Do not assume the page is final when page.created arrives. Wait for later events or retrieve the page again, and follow the updated steps for creating pages from templates.",
+  "apply": "On page.created, re-fetch the page after a short delay or handle the following page.properties_updated event",
+  "affected": "Webhook subscriptions from 2026-11-11",
+  "sources": [
+    "https://developers.notion.com/page/changelog"
+  ],
+  "tags": [
+    "notion",
+    "webhooks",
+    "timing"
+  ],
+  "verified_on": "2026-12-11",
+  "status": "verified",
+  "confirmations": 0,
+  "trust": 50
+}

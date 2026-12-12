@@ -1,0 +1,30 @@
+{
+  "id": "fg-0641",
+  "provider": "cloudflare",
+  "surface_type": "tool",
+  "surface_name": "Cloudflare CLI (cf)",
+  "title": "cf 1.0 commands fail after upgrading from a release candidate because renamed commands have no aliases",
+  "symptoms": [
+    "cf dns records batch, cf hyperdrive update or cf vectorize insert report unknown command",
+    "cf deploy fails before sending API requests when CLOUDFLARE_ACCOUNT_ID differs from accountId in Build Output",
+    "cf migrate rejects --bundler or --no-install, or a positional config path",
+    "cf o11y telemetry live-tail not found"
+  ],
+  "cause": "cf 1.0 renamed several generated commands without compatibility aliases, removed some flags and commands, and added an account mismatch check on deploy.",
+  "fix": "Use the new names: dns records bulk-apply, hyperdrive edit, vectorize vectors ..., observability tail, and --wrangler-config for migrate. Align or remove CLOUDFLARE_ACCOUNT_ID, or update accountId in cloudflare.config.ts and rebuild.",
+  "apply": "cf dns records bulk-apply && cf observability tail && cf migrate --wrangler-config <PATH>",
+  "affected": "cf 1.0.0 GA (2026-12-08) when upgrading from 1.0.0-rc.1 or earlier",
+  "sources": [
+    "https://developers.cloudflare.com/changelog/"
+  ],
+  "tags": [
+    "cf-cli",
+    "breaking-change",
+    "rename",
+    "migration"
+  ],
+  "verified_on": "2026-12-11",
+  "status": "verified",
+  "confirmations": 0,
+  "trust": 50
+}

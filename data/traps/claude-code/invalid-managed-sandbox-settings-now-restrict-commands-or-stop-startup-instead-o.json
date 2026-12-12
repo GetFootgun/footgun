@@ -1,0 +1,28 @@
+{
+  "id": "fg-0637",
+  "provider": "claude-code",
+  "surface_type": "tool",
+  "surface_name": "Claude Code managed settings",
+  "title": "Invalid managed sandbox settings now restrict commands or stop startup instead of being ignored",
+  "symptoms": [
+    "Claude Code fails to start after a managed-settings.json sandbox value that used to be skipped",
+    "Commands are unexpectedly restricted by the sandbox"
+  ],
+  "cause": "Per the 2.1.345 notes, since 2.1.283 managed sandbox settings holding an invalid value are no longer ignored. They can restrict commands or stop startup, and 2.1.341 also let managed rules stop startup (sandbox.failIfUnavailable).",
+  "fix": "Run claude doctor, which lists most invalid values, and correct them in managed settings.",
+  "apply": "claude doctor",
+  "affected": "Claude Code since 2.1.283, noted in 2.1.345",
+  "sources": [
+    "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
+  ],
+  "tags": [
+    "managed-settings",
+    "sandbox",
+    "startup",
+    "doctor"
+  ],
+  "verified_on": "2026-12-11",
+  "status": "verified",
+  "confirmations": 0,
+  "trust": 50
+}

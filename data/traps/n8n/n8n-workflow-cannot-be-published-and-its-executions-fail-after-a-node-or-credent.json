@@ -1,0 +1,30 @@
+{
+  "id": "fg-0648",
+  "provider": "n8n",
+  "surface_type": "tool",
+  "surface_name": "n8n Settings > Policies > Node and credential policies",
+  "title": "n8n workflow cannot be published and its executions fail after a node or credential type is set to Restricted",
+  "symptoms": [
+    "Publish fails for a workflow that used to publish fine",
+    "Executions of an active workflow start failing after an admin restricts a node type or credential type",
+    "A blocked node shows a lock icon and its details are read-only"
+  ],
+  "cause": "From n8n 3.4.1, an Enterprise instance can set a node type or credential type to Restricted at the instance level. Restricted types block publishing and make executions of workflows using them fail. Node types and their triggers are controlled separately, so restricting the Slack node does not restrict the Slack Trigger, and the reverse. Usage counts in the settings page load once per tab visit and can be stale.",
+  "fix": "Open the policy page, find the restricted node or credential type and set it back to Allowed, or remove the node from the workflow. Reload the page before relying on the usage counts.",
+  "apply": "Settings > Policies > Node and credential policies > Instance > Nodes or Credential types tab > set Access to Allowed",
+  "affected": "n8n 3.4.1 and later, Cloud Enterprise and self-hosted Enterprise, feature in Preview",
+  "sources": [
+    "https://docs.n8n.io/release-notes/"
+  ],
+  "tags": [
+    "n8n",
+    "policies",
+    "credentials",
+    "publish",
+    "enterprise"
+  ],
+  "verified_on": "2026-12-11",
+  "status": "verified",
+  "confirmations": 0,
+  "trust": 50
+}

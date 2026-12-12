@@ -1,0 +1,28 @@
+{
+  "id": "fg-0633",
+  "provider": "cloudflare",
+  "surface_type": "api",
+  "surface_name": "Stream captions",
+  "title": "Generating a second caption language for a Stream video returns 409 Conflict",
+  "symptoms": [
+    "Caption generation request returns 409 Conflict",
+    "Second language caption generation fails on a video that already has a generated caption"
+  ],
+  "cause": "Stream now allows only one generated caption per video. Generated captions transcribe the audio and do not translate it.",
+  "fix": "Delete the existing generated caption before generating a new one. For translations, upload separate caption files. If generation failed, just retry without deleting the failed caption.",
+  "apply": "Delete the existing generated caption for the video, then repeat the generate request for the new language",
+  "affected": "Cloudflare Stream, from 2026-12-11",
+  "sources": [
+    "https://developers.cloudflare.com/changelog/"
+  ],
+  "tags": [
+    "stream",
+    "captions",
+    "409",
+    "limits"
+  ],
+  "verified_on": "2026-12-11",
+  "status": "verified",
+  "confirmations": 0,
+  "trust": 50
+}

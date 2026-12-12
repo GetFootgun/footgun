@@ -1,0 +1,30 @@
+{
+  "id": "fg-0639",
+  "provider": "cloudflare",
+  "surface_type": "sdk",
+  "surface_name": "Agents SDK (Pi harness)",
+  "title": "Durable Objects fail to start after rolling back from Agents SDK 0.35.1 to 0.34",
+  "symptoms": [
+    "Durable Object fails to start after deploying a Worker on Agents SDK 0.34",
+    "StorageRequestError on empty operationId, or one with a lone surrogate or NUL character",
+    "Objects with such an operationId fail to start on 0.35.1"
+  ],
+  "cause": "The first start of a Durable Object on Pi 1.8 migrates its stored session data to a new format that Pi 1.6 (used by Agents SDK 0.34) cannot open. Pi 1.8 also rejects an empty operationId or one containing a lone surrogate or NUL, which Pi 1.6 accepted.",
+  "fix": "Do not roll back. Ship a fix forward on 0.35.1. Test the upgrade first on a Worker Preview, which has its own Durable Object storage. Pin Pi packages to ~1.8.0 and upgrade @cloudflare/ai-chat and @cloudflare/think together with agents.",
+  "apply": "npm i agents@0.35.1 @cloudflare/ai-chat@0.12.5 @cloudflare/think@0.25.1",
+  "affected": "Agents SDK 0.35.1 with Pi 1.8, announced 2026-12-08",
+  "sources": [
+    "https://developers.cloudflare.com/changelog/"
+  ],
+  "tags": [
+    "agents-sdk",
+    "durable-objects",
+    "pi",
+    "rollback",
+    "migration"
+  ],
+  "verified_on": "2026-12-11",
+  "status": "verified",
+  "confirmations": 0,
+  "trust": 50
+}

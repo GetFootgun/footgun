@@ -1,0 +1,29 @@
+{
+  "id": "fg-0643",
+  "provider": "anthropic-api",
+  "surface_type": "tool",
+  "surface_name": "ant CLI and Claude Managed Agents custom tools",
+  "title": "ant apply shows drift on Managed Agents custom tools after responses start returning always_allow",
+  "symptoms": [
+    "ant apply reports diffs on custom tools you never changed",
+    "API responses show a permission policy of always_allow on custom tools that had no policy set",
+    "An older ant CLI misreads the new policy field"
+  ],
+  "cause": "Since December 9, 2026, Managed Agents custom tools support permission policies (auto, always_ask). Responses now report always_allow on custom tools that have no policy, which older ant versions do not expect.",
+  "fix": "Update the ant CLI before the next ant apply. Also decide whether any custom tool should use auto or always_ask, and in your app run only the calls that are allowed.",
+  "apply": "Update ant to the latest release per the CLI quickstart installation page, then run: ant apply",
+  "affected": "Claude Managed Agents custom tools and ant CLI versions older than the December 9, 2026 update",
+  "sources": [
+    "https://platform.claude.com/docs/en/release-notes/overview"
+  ],
+  "tags": [
+    "managed-agents",
+    "ant-cli",
+    "permission-policies",
+    "custom-tools"
+  ],
+  "verified_on": "2026-12-11",
+  "status": "verified",
+  "confirmations": 0,
+  "trust": 50
+}

@@ -1,0 +1,28 @@
+{
+  "id": "fg-0640",
+  "provider": "cloudflare",
+  "surface_type": "billing",
+  "surface_name": "Workers AI Clairic",
+  "title": "@cf/cloudflare/clairic cost rises to $0.240 per M input tokens after the launch promo ended",
+  "symptoms": [
+    "Workers AI bill for clairic is higher than expected since December 2026",
+    "Per-token price for @cf/cloudflare/clairic no longer matches the promo rate"
+  ],
+  "cause": "The Clairic launch promo ended on 2026-12-01. clairic now costs $0.240 per M input tokens, while clairic-flash stays at $0.100 per M input tokens.",
+  "fix": "Re-estimate costs. Use @cf/cloudflare/clairic-flash where its accuracy is acceptable. Reduce image resolution or page counts, since requests now accept up to 32 pages and all count toward input tokens.",
+  "apply": "env.AI.run(\"@cf/cloudflare/clairic-flash\", { model: \"clairic\", documents, fields })",
+  "affected": "@cf/cloudflare/clairic from 2026-12-01",
+  "sources": [
+    "https://developers.cloudflare.com/changelog/"
+  ],
+  "tags": [
+    "workers-ai",
+    "clairic",
+    "pricing",
+    "promo"
+  ],
+  "verified_on": "2026-12-11",
+  "status": "verified",
+  "confirmations": 0,
+  "trust": 50
+}

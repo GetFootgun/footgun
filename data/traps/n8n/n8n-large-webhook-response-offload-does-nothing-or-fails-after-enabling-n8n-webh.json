@@ -1,0 +1,30 @@
+{
+  "id": "fg-0635",
+  "provider": "n8n",
+  "surface_type": "infra",
+  "surface_name": "n8n queue mode N8N_WEBHOOK_RESPONSE_RELAY_OFFLOAD_ENABLED",
+  "title": "n8n large webhook response offload does nothing or fails after enabling N8N_WEBHOOK_RESPONSE_RELAY_OFFLOAD_ENABLED",
+  "symptoms": [
+    "Respond to Webhook still fails for bodies over 64 MiB in queue mode",
+    "Offloaded response cannot be read by the main instance",
+    "Offload not working with the default binary data mode"
+  ],
+  "cause": "Offloading stores the body in binary data storage and passes a reference through the queue. It needs a N8N_DEFAULT_BINARY_DATA_MODE other than default, storage that every instance can read, and main and webhook instances on n8n 2.34.0 or later. The variable is off by default. If workers are upgraded and enabled before the main instance, the main cannot read the body.",
+  "fix": "Upgrade main and webhook instances to 2.34.0 or later first, set a shared binary data mode such as s3 or azure, then set the variable on the workers.",
+  "apply": "N8N_DEFAULT_BINARY_DATA_MODE=s3\nN8N_WEBHOOK_RESPONSE_RELAY_OFFLOAD_ENABLED=true",
+  "affected": "n8n 2.34.0 and later, queue mode",
+  "sources": [
+    "https://docs.n8n.io/release-notes/"
+  ],
+  "tags": [
+    "n8n",
+    "queue-mode",
+    "webhook",
+    "redis",
+    "binary-data"
+  ],
+  "verified_on": "2026-12-11",
+  "status": "verified",
+  "confirmations": 0,
+  "trust": 50
+}

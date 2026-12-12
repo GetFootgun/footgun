@@ -1,0 +1,30 @@
+{
+  "id": "fg-0638",
+  "provider": "cloudflare",
+  "surface_type": "api",
+  "surface_name": "Browser Run Quick Actions",
+  "title": "Browser Run Quick Action returns 400 when waitForTimeout is 60 seconds or more without a larger actionTimeout",
+  "symptoms": [
+    "Quick Actions request returns 400 naming waitForTimeout or actionTimeout",
+    "Same request used to return 422 after about two minutes",
+    "Viewport request returns 400 for out-of-range width, height or deviceScaleFactor"
+  ],
+  "cause": "Quick Actions now validate requests that could never succeed. actionTimeout defaults to 60 seconds, so a waitForTimeout of 60 seconds or more always timed out. It now fails immediately with a 400. Viewport width and height must be whole numbers from 0 to 10,000,000, and deviceScaleFactor must be 0 or between 0.01 and 100.",
+  "fix": "Set actionTimeout to a value larger than waitForTimeout, and keep viewport values inside the allowed ranges.",
+  "apply": "{\"url\":\"https://example.com\",\"waitForTimeout\":60000,\"actionTimeout\":90000}",
+  "affected": "Browser Run Quick Actions (all endpoints including /snapshot and /crawl) from 2026-12-09",
+  "sources": [
+    "https://developers.cloudflare.com/changelog/"
+  ],
+  "tags": [
+    "browser-run",
+    "quick-actions",
+    "timeout",
+    "validation",
+    "400"
+  ],
+  "verified_on": "2026-12-11",
+  "status": "verified",
+  "confirmations": 0,
+  "trust": 50
+}

@@ -1,0 +1,29 @@
+{
+  "id": "fg-0642",
+  "provider": "anthropic-api",
+  "surface_type": "api",
+  "surface_name": "Compliance API Activity Feed",
+  "title": "Compliance Activity Feed stops recording sign-outs, account deletions and email or social sign-ins for members outside verified domains",
+  "symptoms": [
+    "Sign-out, account deletion, email link and social login activities are missing for some members after November 13, 2026",
+    "SSO sign-ins still appear as before",
+    "Audit exports show gaps for members whose email domain is not verified"
+  ],
+  "cause": "Since November 13, 2026, the feed records activities that belong to a member's account only when the member's email is on a domain your parent organization has verified. Earlier records stay in the feed.",
+  "fix": "Verify the missing email domains on the parent organization to record these activities again. Check how verifying a domain affects SSO first, since the feed docs warn it can.",
+  "apply": "Verify the email domains in the parent organization settings, then confirm with the Activity Feed documentation section 'Activities that belong to an account'",
+  "affected": "Claude Enterprise Compliance API Activity Feed, from 2026-11-13",
+  "sources": [
+    "https://platform.claude.com/docs/en/release-notes/overview"
+  ],
+  "tags": [
+    "compliance-api",
+    "activity-feed",
+    "audit",
+    "domain-verification"
+  ],
+  "verified_on": "2026-12-11",
+  "status": "verified",
+  "confirmations": 0,
+  "trust": 50
+}
