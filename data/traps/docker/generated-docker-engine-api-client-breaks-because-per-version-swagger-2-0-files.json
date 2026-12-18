@@ -1,0 +1,28 @@
+{
+  "id": "fg-0652",
+  "provider": "docker",
+  "surface_type": "api",
+  "surface_name": "Engine API specification (swagger.yaml)",
+  "title": "Generated Docker Engine API client breaks because per-version Swagger 2.0 files stop shipping after API 1.57",
+  "symptoms": [
+    "Code generation cannot find api/docs/v1.58-swagger.yaml",
+    "Pipeline pinned to a per-version swagger file has no spec for newer API versions"
+  ],
+  "cause": "With Engine 29.10.0 (API 1.57) the Engine API spec source is OpenAPI 3.2 in api/openapi.yaml. A Swagger 2.0 swagger.yaml is still generated, and a v1.57 pinned copy exists for the transition, but future API versions get no per-version Swagger 2.0 copy.",
+  "fix": "Point generators at the OpenAPI 3.2 file (api/openapi.yaml), or use the generated swagger.yaml for the latest version only. Pin to v1.57-swagger.yaml only as a temporary measure.",
+  "apply": "https://github.com/moby/moby/blob/api/v1.57.0/api/openapi.yaml",
+  "affected": "Engine API 1.57 and later, Docker Engine 29.10.0 (2026-11-16)",
+  "sources": [
+    "https://docs.docker.com/engine/release-notes/"
+  ],
+  "tags": [
+    "engine-api",
+    "openapi",
+    "swagger",
+    "codegen"
+  ],
+  "verified_on": "2026-12-18",
+  "status": "verified",
+  "confirmations": 0,
+  "trust": 50
+}

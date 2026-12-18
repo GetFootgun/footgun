@@ -1,0 +1,29 @@
+{
+  "id": "fg-0659",
+  "provider": "notion-api",
+  "surface_type": "sdk",
+  "surface_name": "@notionhq/client (JavaScript SDK)",
+  "title": "Notion SDK notion.request() throws InvalidPathParameterError when the path contains a query string",
+  "symptoms": [
+    "InvalidPathParameterError thrown from notion.request()",
+    "Calls like path: \"users?page_size=10\" worked before upgrading to @notionhq/client 5.35.2"
+  ],
+  "cause": "From @notionhq/client v5.35.2 the SDK rejects any request path that contains a raw ? or #, so an ID cannot change which endpoint is hit. Query strings written into the path now fail before the request is sent.",
+  "fix": "Move query values into the query option. If an ID itself contains ? or #, encode them as %3F and %23.",
+  "apply": "await notion.request({ method: \"get\", path: \"users\", query: { page_size: 10 } })",
+  "affected": "@notionhq/client v5.35.2 and later (changelog dated 2026-12-14)",
+  "sources": [
+    "https://developers.notion.com/page/changelog"
+  ],
+  "tags": [
+    "notion",
+    "sdk",
+    "javascript",
+    "request",
+    "query-params"
+  ],
+  "verified_on": "2026-12-18",
+  "status": "verified",
+  "confirmations": 0,
+  "trust": 50
+}

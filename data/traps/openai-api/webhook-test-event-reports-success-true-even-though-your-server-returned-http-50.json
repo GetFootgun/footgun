@@ -1,0 +1,28 @@
+{
+  "id": "fg-0654",
+  "provider": "openai-api",
+  "surface_type": "api",
+  "surface_name": "v1/organization/webhook_endpoints",
+  "title": "Webhook test event reports success: true even though your server returned HTTP 500",
+  "symptoms": [
+    "Admin API test call returns success: true while your handler logs show a 500",
+    "Endpoint looks healthy in setup checks but real events fail"
+  ],
+  "cause": "The test endpoint's success flag does not reflect your server's HTTP status. The actual server response is only visible in the status_code field of the result.",
+  "fix": "Do not rely on the success flag. Read status_code in the test response and treat anything outside 2xx as a failure in your setup scripts and health checks.",
+  "apply": "# In your test-event result, assert on status_code, not success:\nassert result[\"status_code\"] // 100 == 2",
+  "affected": "Webhook endpoint test API, introduced 2026-12-15",
+  "sources": [
+    "https://platform.openai.com/docs/changelog"
+  ],
+  "tags": [
+    "webhooks",
+    "admin-api",
+    "testing",
+    "2026-12-15"
+  ],
+  "verified_on": "2026-12-18",
+  "status": "verified",
+  "confirmations": 0,
+  "trust": 50
+}

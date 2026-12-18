@@ -1,0 +1,29 @@
+{
+  "id": "fg-0656",
+  "provider": "n8n",
+  "surface_type": "ui",
+  "surface_name": "n8n Assistant instance settings",
+  "title": "n8n Assistant toggle in Instance settings does nothing because N8N_INSTANCE_AI_ENABLED is set",
+  "symptoms": [
+    "Assistant switch in Instance settings > Assistant cannot turn the feature on or off",
+    "n8n Assistant stays off on Enterprise after an admin enables it in the UI"
+  ],
+  "cause": "On Enterprise the Assistant is off by default. When the environment variable N8N_INSTANCE_AI_ENABLED is set, its value overrides the UI toggle, so the toggle has no effect.",
+  "fix": "Remove N8N_INSTANCE_AI_ENABLED from the environment and restart n8n so the UI toggle takes control again, or set the variable to the value you want.",
+  "apply": "Unset N8N_INSTANCE_AI_ENABLED, restart n8n, then go to Instance settings > Assistant",
+  "affected": "Self-hosted Business and Enterprise, n8n 3.6.0 and later",
+  "sources": [
+    "https://docs.n8n.io/release-notes/"
+  ],
+  "tags": [
+    "n8n",
+    "assistant",
+    "env-var",
+    "enterprise",
+    "self-hosted"
+  ],
+  "verified_on": "2026-12-18",
+  "status": "verified",
+  "confirmations": 0,
+  "trust": 50
+}

@@ -1,0 +1,29 @@
+{
+  "id": "fg-0653",
+  "provider": "notion-api",
+  "surface_type": "api",
+  "surface_name": "Notion MCP notion-get-file-download-urls",
+  "title": "Notion MCP notion-get-file-download-urls no longer returns expiry_time or signed URLs",
+  "symptoms": [
+    "Code reading expiry_time from notion-get-file-download-urls gets undefined",
+    "Returned links are Notion links, not signed storage URLs, and fail for anyone not signed in to Notion"
+  ],
+  "cause": "As of 2026-12-15 the tool returns stable Notion links that never expire and the response has no expiry_time. A link to a private file opens only for a signed-in user with access, so passing it to an external downloader fails.",
+  "fix": "Do not rely on expiry_time or on anonymous downloads. To read file contents inside the session, call notion-get-file-content with the notion-file-block:// reference or the link (limit 5 MiB, OAuth connections only).",
+  "apply": "Call notion-get-file-content with a notion-file-block:// reference from notion-fetch",
+  "affected": "Notion MCP from 2026-12-15; notion-get-file-content limited to 5 MiB and OAuth connections",
+  "sources": [
+    "https://developers.notion.com/page/changelog"
+  ],
+  "tags": [
+    "notion",
+    "mcp",
+    "files",
+    "signed-urls",
+    "expiry"
+  ],
+  "verified_on": "2026-12-18",
+  "status": "verified",
+  "confirmations": 0,
+  "trust": 50
+}

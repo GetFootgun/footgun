@@ -1,0 +1,28 @@
+{
+  "id": "fg-0651",
+  "provider": "cloudflare",
+  "surface_type": "tool",
+  "surface_name": "Bot Management",
+  "title": "Bot score 1 traffic from legacy Anomaly Detection now gets scores 2 to 99 on zones without Auto-update machine learning",
+  "symptoms": [
+    "Rules that block bot score 1 stop matching previously flagged traffic",
+    "Security Analytics shows no more traffic with Bot score source Anomaly detection and score 1"
+  ],
+  "cause": "The legacy Anomaly Detection engine for Enterprise Bot Management was retired on 2026-12-18. Zones on a fixed ML model without Auto-update machine learning no longer get baseline-based scores, so traffic once scored 1 may get ML scores between 2 and 99.",
+  "fix": "Turn on Auto-update machine learning, then review bot score thresholds in Security Analytics and adjust rules.",
+  "apply": "Dashboard: Security > Settings > Bot traffic > Bot Management > Configurations > Auto-update machine learning",
+  "affected": "Enterprise Bot Management zones with legacy Anomaly Detection and fixed ML model, from 2026-12-18",
+  "sources": [
+    "https://developers.cloudflare.com/changelog/"
+  ],
+  "tags": [
+    "bots",
+    "bot-management",
+    "anomaly-detection",
+    "waf-rules"
+  ],
+  "verified_on": "2026-12-18",
+  "status": "verified",
+  "confirmations": 0,
+  "trust": 50
+}

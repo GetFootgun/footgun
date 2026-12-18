@@ -1,0 +1,29 @@
+{
+  "id": "fg-0657",
+  "provider": "n8n",
+  "surface_type": "tool",
+  "surface_name": "n8n Chat Trigger",
+  "title": "n8n embedded chat never shows the reply when the workflow pauses and resumes",
+  "symptoms": [
+    "Embedded @n8n/chat widget gets no answer after an AI Agent calls a sub-workflow that waits on a webhook",
+    "Chat node reply is lost because the original HTTP request already closed"
+  ],
+  "cause": "By default the widget waits on one HTTP request. If the workflow pauses and resumes, that request has already closed, so Chat node replies cannot reach the user.",
+  "fix": "In the Chat Trigger set Mode to Embedded Chat, add the Response Mode option, and set it to Using Response Nodes. Replies then go to the widget over a live connection. The mode is opt-in and existing workflows are unchanged.",
+  "apply": "Chat Trigger > Mode: Embedded Chat > Options > Response Mode: Using Response Nodes",
+  "affected": "n8n 3.0 and later, embedded chat with Chat nodes",
+  "sources": [
+    "https://docs.n8n.io/release-notes/"
+  ],
+  "tags": [
+    "n8n",
+    "chat-trigger",
+    "embedded-chat",
+    "wait",
+    "3.0"
+  ],
+  "verified_on": "2026-12-18",
+  "status": "verified",
+  "confirmations": 0,
+  "trust": 50
+}

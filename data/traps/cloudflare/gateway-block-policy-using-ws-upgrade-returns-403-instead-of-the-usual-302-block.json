@@ -1,0 +1,28 @@
+{
+  "id": "fg-0650",
+  "provider": "cloudflare",
+  "surface_type": "tool",
+  "surface_name": "Gateway HTTP policies",
+  "title": "Gateway Block policy using ws.upgrade returns 403 instead of the usual 302 block page redirect",
+  "symptoms": [
+    "WebSocket upgrade requests get 403 Forbidden rather than a 302 to the block page",
+    "Clients expecting a redirect to the block page fail on WebSocket connections"
+  ],
+  "cause": "As of 2026-12-16, HTTP Block policies matching the ws.upgrade selector answer blocked upgrade requests with 403 Forbidden, not the 302 redirect used for other blocks. The selector matches upgrade requests even when the upgrade fails.",
+  "fix": "Expect 403 in client handling and tests for WebSocket blocks. Do not rely on the block page redirect for these requests.",
+  "apply": "Gateway HTTP Block policy traffic expression: ws.upgrade",
+  "affected": "Gateway HTTP policies using ws.upgrade, from 2026-12-16",
+  "sources": [
+    "https://developers.cloudflare.com/changelog/"
+  ],
+  "tags": [
+    "gateway",
+    "websocket",
+    "zero-trust",
+    "block-page"
+  ],
+  "verified_on": "2026-12-18",
+  "status": "verified",
+  "confirmations": 0,
+  "trust": 50
+}

@@ -1,0 +1,28 @@
+{
+  "id": "fg-0660",
+  "provider": "n8n",
+  "surface_type": "tool",
+  "surface_name": "n8n Schedule Trigger",
+  "title": "n8n durable scheduler enabled but Schedule Trigger nodes still run in memory with a warning",
+  "symptoms": [
+    "Startup log warning after setting N8N_SCHEDULER_ENABLED=true",
+    "Schedule Trigger runs are still lost on restart despite enabling the durable scheduler"
+  ],
+  "cause": "From 2.32 through 2.44 the durable scheduler needed a second flag. Without N8N_USE_WORKFLOW_PUBLICATION_SERVICE=true, Schedule Trigger nodes stay on the in-memory scheduler and n8n logs a warning.",
+  "fix": "Set both variables and restart. From 2.45 the durable scheduler is on by default and this second flag is no longer needed.",
+  "apply": "N8N_SCHEDULER_ENABLED=true\nN8N_USE_WORKFLOW_PUBLICATION_SERVICE=true",
+  "affected": "Self-hosted n8n 2.32 to 2.44",
+  "sources": [
+    "https://docs.n8n.io/release-notes/"
+  ],
+  "tags": [
+    "n8n",
+    "schedule-trigger",
+    "scheduler",
+    "env-var"
+  ],
+  "verified_on": "2026-12-18",
+  "status": "verified",
+  "confirmations": 0,
+  "trust": 50
+}

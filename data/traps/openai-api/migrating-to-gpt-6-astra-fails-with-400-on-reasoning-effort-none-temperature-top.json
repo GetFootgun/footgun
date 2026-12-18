@@ -1,0 +1,30 @@
+{
+  "id": "fg-0655",
+  "provider": "openai-api",
+  "surface_type": "api",
+  "surface_name": "v1/responses",
+  "title": "Migrating to gpt-6-astra fails with 400 on reasoning effort none, temperature, top_p or logprobs",
+  "symptoms": [
+    "400 invalid request error after switching the model name to gpt-6-astra",
+    "Request rejected when reasoning.effort is none",
+    "Request rejected when temperature, top_p or logprobs is set",
+    "Tool calls fail on Chat Completions with this model"
+  ],
+  "cause": "GPT-6 Astra (released 2026-09-03) does not support the none reasoning effort level, custom temperature or top_p values, or log probabilities. Tool calling also requires the Responses API.",
+  "fix": "Remove temperature, top_p and logprobs from requests. Use a supported reasoning effort such as low or medium instead of none. Move any tool-using Chat Completions code to the Responses API.",
+  "apply": "client.responses.create(model=\"gpt-6-astra\", input=prompt, reasoning={\"effort\": \"low\"})  # no temperature, top_p, logprobs",
+  "affected": "gpt-6-astra, from 2026-09-03",
+  "sources": [
+    "https://platform.openai.com/docs/changelog"
+  ],
+  "tags": [
+    "gpt-6-astra",
+    "migration",
+    "reasoning",
+    "parameters"
+  ],
+  "verified_on": "2026-12-18",
+  "status": "verified",
+  "confirmations": 0,
+  "trust": 50
+}

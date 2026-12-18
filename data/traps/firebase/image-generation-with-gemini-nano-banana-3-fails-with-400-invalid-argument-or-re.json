@@ -1,0 +1,32 @@
+{
+  "id": "fg-0658",
+  "provider": "firebase",
+  "surface_type": "api",
+  "surface_name": "Firebase AI Logic (gemini-nano-banana-3)",
+  "title": "Image generation with gemini-nano-banana-3 fails with 400 INVALID_ARGUMENT or returns JPEG at 16:9",
+  "symptoms": [
+    "400 INVALID_ARGUMENT after switching to gemini-nano-banana-3",
+    "Requests fail when GenerationConfig includes maxOutputTokens, temperature, topP or topK",
+    "Returned images are image/jpeg instead of image/png",
+    "Images come back 16:9 instead of 1:1",
+    "Chat session breaks after changing model mid-conversation"
+  ],
+  "cause": "The new model does not support maxOutputTokens or sampling parameters, defaults to 16:9 and JPEG output, cannot be set to PNG through the Firebase AI Logic SDKs, and its thought signatures do not work with earlier Nano Banana models. includeThoughts defaults to false and the LOW thinking level is unsupported.",
+  "fix": "Remove maxOutputTokens and sampling parameters, use thinkingLevel (MINIMAL, MEDIUM, HIGH) and imageSize, set aspectRatio in imageConfig explicitly if you need 1:1, handle the returned MIME type in decoding code, and start a new chat session when changing models. The model needs the Blaze plan.",
+  "apply": "imageConfig: { aspectRatio: \"1:1\", imageSize: \"2K\" }  // and delete maxOutputTokens, temperature, topP, topK from GenerationConfig",
+  "affected": "gemini-nano-banana-3 via Firebase AI Logic, from December 8, 2026; Blaze plan required",
+  "sources": [
+    "https://firebase.google.com/support/releases"
+  ],
+  "tags": [
+    "firebase-ai-logic",
+    "image-generation",
+    "nano-banana",
+    "defaults",
+    "400-error"
+  ],
+  "verified_on": "2026-12-18",
+  "status": "verified",
+  "confirmations": 0,
+  "trust": 50
+}

@@ -1,0 +1,28 @@
+{
+  "id": "fg-0649",
+  "provider": "cloudflare",
+  "surface_type": "tool",
+  "surface_name": "Workers tracing",
+  "title": "Durable Object SQL and KV storage spans vanish from Workers traces and dashboards or alerts built on them go empty",
+  "symptoms": [
+    "No durable_object_storage_exec spans in traces",
+    "db.query.text and rows_read attributes missing from Durable Object traces"
+  ],
+  "cause": "Since 2026-12-15, Workers tracing no longer emits spans for synchronous Durable Object storage calls (sql.exec, sql.ingest, databaseSize, sync kv get/put/delete/list), and their attributes are no longer recorded.",
+  "fix": "Wrap the queries you care about in a custom span with tracing.enterSpan and set attributes from the cursor's rowsRead and rowsWritten.",
+  "apply": "import { tracing } from \"cloudflare:workers\";\nreturn tracing.enterSpan(\"receipts.get\", (span) => {\n  const cursor = this.ctx.storage.sql.exec(query, id);\n  span.setAttribute(\"db.response.rows_read\", cursor.rowsRead);\n  return cursor.toArray()[0];\n});",
+  "affected": "Workers tracing for Durable Objects, from 2026-12-15",
+  "sources": [
+    "https://developers.cloudflare.com/changelog/"
+  ],
+  "tags": [
+    "durable-objects",
+    "tracing",
+    "observability",
+    "sqlite"
+  ],
+  "verified_on": "2026-12-18",
+  "status": "verified",
+  "confirmations": 0,
+  "trust": 50
+}
